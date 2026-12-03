@@ -35,10 +35,11 @@ public class StudySession {
     @Column(nullable = false)
     private Instant startedAt;
 
-    @Column(nullable = false)
+    @Column
     private Instant finishedAt;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private StudySessionStatus status;
 
     @Column

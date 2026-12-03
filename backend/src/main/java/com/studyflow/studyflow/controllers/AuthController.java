@@ -2,7 +2,9 @@ package com.studyflow.studyflow.controllers;
 
 import com.studyflow.studyflow.entities.User;
 import com.studyflow.studyflow.model.TokenResponse;
+import com.studyflow.studyflow.model.UserLoginDTO;
 import com.studyflow.studyflow.model.UserRegisterDTO;
+import com.studyflow.studyflow.model.UserResponseDTO;
 import com.studyflow.studyflow.services.UserService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -27,13 +29,13 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<TokenResponse> loginUser(@Valid @RequestBody UserRegisterDTO user) {
+    public ResponseEntity<TokenResponse> loginUser(@Valid @RequestBody UserLoginDTO user) {
         String token = userService.loginUser(user);
         return ResponseEntity.ok(new TokenResponse(token));
     }
 
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers() {
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 }

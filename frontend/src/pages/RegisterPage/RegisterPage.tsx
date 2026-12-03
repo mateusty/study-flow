@@ -9,6 +9,7 @@ import styles from '../LoginPage/LoginPage.module.css'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -18,6 +19,10 @@ export default function RegisterPage() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError(null)
+    if (name.trim().length === 0) {
+      setError('Name cannot be blank.')
+      return
+    }
     if (password.trim().length === 0) {
       setError('Password cannot be blank.')
       return
@@ -29,7 +34,7 @@ export default function RegisterPage() {
 
     setSubmitting(true)
     try {
-      await authApi.register({ email: email.trim(), password })
+      await authApi.register({ name: name.trim(), email: email.trim(), password })
       navigate('/login', { replace: true, state: { registrationComplete: true } })
     } catch (requestError) {
       setError(getApiErrorMessage(requestError, 'Unable to create your account. Please try again.'))
@@ -57,6 +62,8 @@ export default function RegisterPage() {
         <h2>Create account</h2>
         <p className="muted">Start building a more intentional study practice.</p>
         <form className="login-form" onSubmit={submit}>
+          <label htmlFor="register-name">Name</label>
+          <input id="register-name" type="text" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required />
           <label htmlFor="register-email">Email address</label>
           <input id="register-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
           <label htmlFor="register-password">Password</label>

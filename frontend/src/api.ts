@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { LoginCredentials, StudySession } from './types'
+import type { LoginCredentials, RegisterCredentials, StudySession } from './types'
 
 const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? '/api',
@@ -15,7 +15,7 @@ http.interceptors.request.use((config) => {
 })
 
 export const authApi = {
-  register: (credentials: LoginCredentials) => http.post<void>('/auth/register', credentials),
+  register: (credentials: RegisterCredentials) => http.post<void>('/auth/register', credentials),
   login: (credentials: LoginCredentials) => http.post('/auth/login', credentials),
 }
 
