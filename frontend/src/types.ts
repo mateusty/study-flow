@@ -21,3 +21,8 @@ export interface RegisterCredentials {
   email: string
   password: string
 }
+
+export interface ErrorResponse {
+  error: string;
+  dateTime: string;
+}

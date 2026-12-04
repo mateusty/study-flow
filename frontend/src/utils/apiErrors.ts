@@ -1,16 +1,19 @@
-import axios from 'axios'
+import axios from "axios";
+import type { ErrorResponse } from "../types";
 
 export function getApiErrorMessage(error: unknown, fallback: string): string {
+  let responseData: unknown = error;
+
   if (axios.isAxiosError(error)) {
-    const responseData: unknown = error.response?.data
-    if (typeof responseData === 'string' && responseData.trim()) return responseData
-    if (responseData && typeof responseData === 'object') {
-      const details = responseData as { message?: unknown; detail?: unknown; title?: unknown }
-      for (const value of [details.message, details.detail, details.title]) {
-        if (typeof value === 'string' && value.trim()) return value
-      }
-    }
+    responseData = error.response?.data;
   }
 
-  return error instanceof Error && error.message ? error.message : fallback
+  if (typeof responseData === "object" && responseData !== null) {
+    const apiError = responseData as Partial<ErrorResponse>
+
+    if (typeof apiError.error === "string" && apiError.error.trim()) {
+      return apiError.error.trim();
+    }
+  }
+  return fallback
 }

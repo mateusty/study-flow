@@ -83,7 +83,7 @@ public class JwtService {
         Claims claims = getClaims(token);
 
         UUID id = UUID.fromString(claims.get("Id", String.class));
-        String email = claims.get("Email", String.class);
+        String email = claims.getSubject();
         List<String> roles = claims.get("Roles", List.class);
 
         Collection<GrantedAuthority> authorities = roles.stream()

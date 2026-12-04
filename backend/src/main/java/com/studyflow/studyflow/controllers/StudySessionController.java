@@ -4,6 +4,7 @@ import com.studyflow.studyflow.model.StudySessionRequest;
 import com.studyflow.studyflow.model.StudySessionResponse;
 import com.studyflow.studyflow.security.AuthenticatedUser;
 import com.studyflow.studyflow.services.StudySessionService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class StudySessionController {
     @PostMapping
     public ResponseEntity<StudySessionResponse> postStudySession(
             @AuthenticationPrincipal AuthenticatedUser user,
-            @RequestBody StudySessionRequest request
+            @Valid @RequestBody StudySessionRequest request
     ) {
         StudySessionResponse session = studySessionService.postStudySession(request, user.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(session);
@@ -32,7 +33,7 @@ public class StudySessionController {
     @PutMapping("/{id}")
     public ResponseEntity<Void> putStudySession(
             @AuthenticationPrincipal AuthenticatedUser user,
-            @RequestBody StudySessionRequest request,
+            @Valid @RequestBody StudySessionRequest request,
             @PathVariable UUID id
             ) {
         studySessionService.putStudySession(request, id, user.getId());

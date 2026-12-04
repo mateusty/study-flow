@@ -2,6 +2,7 @@ package com.studyflow.studyflow.model;
 
 import com.studyflow.studyflow.enums.StudySessionStatus;
 import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,13 +15,13 @@ import java.time.Instant;
 @NoArgsConstructor
 public class StudySessionRequest {
 
-    @NotNull
+    @NotBlank
     private String subject;
 
-    @NotNull
+    @NotBlank
     private String topic;
 
-    @NotNull
+    @NotBlank
     private String activity;
 
     @NotNull
@@ -39,5 +40,10 @@ public class StudySessionRequest {
             return true;
         }
         return startedAt.isBefore(finishedAt);
+    }
+
+    @AssertTrue(message = "finishedAt não pode ser nulo se a sessão foi completa")
+    public boolean isFinishedAtNotNullWhenStatusIsCompleted() {
+        return status != StudySessionStatus.COMPLETED || finishedAt != null;
     }
 }
