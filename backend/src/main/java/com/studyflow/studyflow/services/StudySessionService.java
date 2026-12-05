@@ -8,9 +8,9 @@ import com.studyflow.studyflow.model.StudySessionRequest;
 import com.studyflow.studyflow.model.StudySessionResponse;
 import com.studyflow.studyflow.repositories.StudySessionRepository;
 import com.studyflow.studyflow.repositories.UserRepository;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -57,12 +57,8 @@ public class StudySessionService {
     }
 
     public void deleteStudySession(UUID id, UUID userId) {
-        StudySession dbSession = studySessionRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Não existe study session com o id informado"));
-
-        if(!dbSession.getUser().getId().equals(userId)) {
-            throw new NonPermittedUserException("A sessão de estudos informada não pertence ao usuário");
-        }
+        StudySession dbSession = studySessionRepository.findByIdAndUserId(id, userId)
+                .orElseThrow(() -> new NotFoundException("Não existe study session com as informações informadas"));
 
         studySessionRepository.deleteById(id);
     }

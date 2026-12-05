@@ -15,28 +15,28 @@ import java.time.Instant;
 @NoArgsConstructor
 public class StudySessionRequest {
 
-    @NotBlank
+    @NotBlank(message = "Assunto é obrigatório")
     private String subject;
 
-    @NotBlank
+    @NotBlank(message = "Tópico é obrigatório")
     private String topic;
 
-    @NotBlank
+    @NotBlank(message = "Atividade é obrigatória")
     private String activity;
 
-    @NotNull
+    @NotNull(message = "O tempo de início é obrigatório")
     private Instant startedAt;
 
     private Instant finishedAt;
 
-    @NotNull
+    @NotNull(message = "O status é obrigatório")
     private StudySessionStatus status;
 
     private String notes;
 
-    @AssertTrue(message = "startedAt deve ser anterior à finishedAt")
+    @AssertTrue(message = "startedAt deve ser anterior a finishedAt")
     public boolean isTimeValid() {
-        if(finishedAt == null) {
+        if(finishedAt == null || startedAt == null) {
             return true;
         }
         return startedAt.isBefore(finishedAt);

@@ -12,10 +12,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class UserLoginDTO {
 
-    @Email
-    @NotNull
+    @Email(message = "Email não válido")
+    @NotNull(message = "Email é obrigatório")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "Senha é obrigatória")
     private String password;
 }

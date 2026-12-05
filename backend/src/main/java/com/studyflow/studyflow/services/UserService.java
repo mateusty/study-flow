@@ -1,8 +1,8 @@
 package com.studyflow.studyflow.services;
 
 import com.studyflow.studyflow.entities.User;
+import com.studyflow.studyflow.exceptions.AlreadyExistingEmailException;
 import com.studyflow.studyflow.exceptions.IncorrectCredentialsException;
-import com.studyflow.studyflow.exceptions.NotFoundException;
 import com.studyflow.studyflow.model.SendWelcomeEmailPayload;
 import com.studyflow.studyflow.model.UserLoginDTO;
 import com.studyflow.studyflow.model.UserRegisterDTO;
@@ -18,7 +18,6 @@ import org.springframework.stereotype.Service;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -30,12 +29,20 @@ public class UserService {
     private UserRepository userRepository;
     private JwtService jwtService;
 
+    private static final String DUMMY_HASH =
+            "$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BUQHgz1YzS8WAJ1G6K9nS0xC7pOe";
+
     public void registerUser(UserRegisterDTO user) {
+
+        if(userRepository.existsByEmail(user.getEmail())) {
+            throw new AlreadyExistingEmailException("Email já cadastrado");
+        }
+
         User newUser = new User();
         String hashedPassword = hashPassword(user.getPassword());
 
         newUser.setName(user.getName());
-        newUser.setEmail(user.getEmail());
+        newUser.setEmail(user.getEmail().trim().toLowerCase());
         newUser.setPassword(hashedPassword);
         newUser.setRoles(List.of("USER"));
         userRepository.save(newUser);
@@ -49,13 +56,14 @@ public class UserService {
     }
 
     public String loginUser(UserLoginDTO user) {
-        Optional<User> dbUserOptional = userRepository.findByEmail(user.getEmail());
+        User dbUser = userRepository.findByEmail(user.getEmail().trim().toLowerCase()).orElse(null);
 
-        if(dbUserOptional.isEmpty() || !doPasswordMatch(user.getPassword(), dbUserOptional.get().getPassword())) {
+        String hashToCompare = dbUser != null ? dbUser.getPassword() : DUMMY_HASH;
+        boolean doesPasswordMatch = doPasswordMatch(user.getPassword(), hashToCompare);
+
+        if(dbUser == null || !doesPasswordMatch) {
             throw new IncorrectCredentialsException("Credenciais incorretas");
         }
-
-        User dbUser = dbUserOptional.get();
 
         Collection<GrantedAuthority> authorities = dbUser.getRoles()
                 .stream()
