@@ -3,7 +3,6 @@ package com.studyflow.studyflow.services;
 import com.studyflow.studyflow.entities.User;
 import com.studyflow.studyflow.exceptions.AlreadyExistingEmailException;
 import com.studyflow.studyflow.exceptions.IncorrectCredentialsException;
-import com.studyflow.studyflow.model.SendWelcomeEmailPayload;
 import com.studyflow.studyflow.model.UserLoginDTO;
 import com.studyflow.studyflow.model.UserRegisterDTO;
 import com.studyflow.studyflow.model.UserResponseDTO;
@@ -17,7 +16,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -25,7 +23,6 @@ import java.util.stream.Collectors;
 public class UserService {
 
     private PasswordEncoder passwordEncoder;
-    private N8nService n8nService;
     private UserRepository userRepository;
     private JwtService jwtService;
 
@@ -46,13 +43,6 @@ public class UserService {
         newUser.setPassword(hashedPassword);
         newUser.setRoles(List.of("USER"));
         userRepository.save(newUser);
-
-        n8nService.sendWelcomeEmail(
-                new SendWelcomeEmailPayload(
-                        user.getEmail(),
-                        user.getName()
-                )
-        );
     }
 
     public String loginUser(UserLoginDTO user) {
