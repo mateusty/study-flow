@@ -16,7 +16,7 @@ public class UserRegisterDTO {
     @NotNull(message = "Email é obrigatório")
     private String email;
 
-    @NotNull(message = "Nome é obrigatório")
+    @NotBlank(message = "Nome é obrigatório")
     private String name;
 
     @NotBlank(message = "Senha é obrigatória")
