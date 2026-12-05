@@ -29,7 +29,6 @@ A studies tracking project, made for tracking time spent, helping understand whe
   <img height="40" src="https://cdn.simpleicons.org/typescript" alt="TypeScript"/>
   <img height="40" src="https://cdn.simpleicons.org/vite" alt="Vite"/>
   <img height="40" src="https://cdn.simpleicons.org/docker" alt="Docker"/>
-  <img height="40" src="https://cdn.simpleicons.org/n8n" alt="n8n"/>
 </p>
 
 ## About
@@ -60,7 +59,6 @@ Main features:
 | **Backend**    | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white) |
 | **Frontend**   | ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) |
 | **Database**   | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) |
-| **Automation** | ![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white) |
 | **Infra**      | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) |
 
 ## Requirements
@@ -91,10 +89,6 @@ cp .env.example .env
 |--------------------|----------------------------------------------------------------|
 | `DB_PASSWORD`      | Password for the PostgreSQL `postgres` user                    |
 | `JWT_SECRET`       | Secret used to sign JWTs (at least 32 characters)              |
-| `N8N_DB_NAME`      | Database used by n8n (`n8n`, created by `database/init.sql`)  |
-| `N8N_DB_USERNAME`  | n8n database user                                              |
-| `N8N_DB_PASSWORD`  | n8n database password                                          |
-| `N8N_WEBHOOK_URL`  | n8n webhook URL used by the backend                            |
 
 You can generate a strong JWT secret with:
 
@@ -114,7 +108,6 @@ Once everything is up:
 
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:8080
-- n8n: http://localhost:5678
 
 ### Stopping
 
