@@ -122,3 +122,11 @@ docker compose down -v
 ```
 
 ## TODO
+
+- [ ] Tests (unit, integration with Testcontainers)
+- [ ] CI with GitHub Actions
+- [ ] Study statistics endpoints
+- [ ] Public deployment
+- [ ] Kafka + observability
+- [ ] RAG with n8n + evaluation
+- [ ] Anki integration: sync review history (`anki_daily_reviews`) and export cards
