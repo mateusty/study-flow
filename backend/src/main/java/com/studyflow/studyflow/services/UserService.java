@@ -31,7 +31,7 @@ public class UserService {
 
     public void registerUser(UserRegisterDTO user) {
 
-        if(userRepository.existsByEmail(user.getEmail())) {
+        if(userRepository.existsByEmail(user.getEmail().trim().toLowerCase())) {
             throw new AlreadyExistingEmailException("Email já cadastrado");
         }
 

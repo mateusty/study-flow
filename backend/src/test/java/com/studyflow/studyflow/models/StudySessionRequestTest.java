@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static com.studyflow.studyflow.support.TestData.validRequest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
@@ -29,17 +30,6 @@ public class StudySessionRequestTest {
                 .stream()
                 .map(violation -> violation.getPropertyPath().toString())
                 .collect(Collectors.toSet());
-    }
-
-    private StudySessionRequest validRequest() {
-        StudySessionRequest request = new StudySessionRequest();
-        request.setSubject("Japanese");
-        request.setTopic("Hiragana");
-        request.setActivity("Reading");
-        request.setStartedAt(Instant.parse("2026-01-01T10:00:00Z"));
-        request.setFinishedAt(Instant.parse("2026-01-01T11:00:00Z"));
-        request.setStatus(StudySessionStatus.COMPLETED);
-        return request;
     }
 
     @Test
