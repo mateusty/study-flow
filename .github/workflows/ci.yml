@@ -1,0 +1,48 @@
+name: CI pipeline
+on:
+  push:
+    branches:
+      - main
+      - developer
+  pull_request:
+    branches:
+      - main
+      - developer
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+      runs-on: ubuntu-latest
+      name: Test project
+      timeout-minutes: 15
+      defaults:
+        run:
+          working-directory: backend
+  steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+          with:
+            fetch-depth: 0
+        - name: Setup JDK
+          uses: actions/setup-java@v4
+          with:
+            java-version: '17'
+            distribution: 'corretto'
+        - name: Cache Maven packages
+          uses: actions/cache@v4
+          with:
+            path: ~/.m2/repository
+            key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+            restore-keys: |
+              ${{ runner.os }}-maven-
+        - name: Give execute permission to mvnw
+          run: chmod +x mvnw
+        - name: Test project
+          run: ./mvnw clean test
+        - name: Upload test report
+          uses: actions/upload-artifact@v4
+          with:
+            name: test-results
+            path: backend/target/surefire-reports
