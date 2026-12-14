@@ -64,6 +64,9 @@ public class StudySessionService {
     }
 
     public List<StudySessionResponse> getStudySessions(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException("Não existe usuário com as informações informadas"));
+
         return studySessionRepository.findAllByUserId(userId).stream()
                 .map(StudySessionResponse::new)
                 .toList();

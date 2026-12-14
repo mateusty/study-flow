@@ -1,5 +1,6 @@
 package com.studyflow.studyflow.support;
 
+import com.studyflow.studyflow.entities.StudySession;
 import com.studyflow.studyflow.entities.User;
 import com.studyflow.studyflow.enums.StudySessionStatus;
 import com.studyflow.studyflow.model.StudySessionRequest;
@@ -49,5 +50,18 @@ public class TestData {
         request.setFinishedAt(Instant.parse("2026-01-01T11:00:00Z"));
         request.setStatus(StudySessionStatus.COMPLETED);
         return request;
+    }
+
+    public static StudySession validSession() {
+        StudySession session = new StudySession();
+        session.setId(UUID.randomUUID());
+        session.setUser(validUser());
+        session.setSubject("Japanese");
+        session.setTopic("Hiragana");
+        session.setActivity("Reading");
+        session.setStartedAt(Instant.parse("2026-01-01T10:00:00Z"));
+        session.setFinishedAt(Instant.parse("2026-01-01T11:00:00Z"));
+        session.setStatus(StudySessionStatus.COMPLETED);
+        return session;
     }
 }

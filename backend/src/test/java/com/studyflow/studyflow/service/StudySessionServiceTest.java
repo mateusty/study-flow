@@ -17,11 +17,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static com.studyflow.studyflow.support.TestData.validRequest;
-import static com.studyflow.studyflow.support.TestData.validUser;
+import static com.studyflow.studyflow.support.TestData.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -93,5 +93,82 @@ public class StudySessionServiceTest {
         assertThat(session.getSubject()).isEqualTo(request.getSubject());
         assertThat(session.getTopic()).isEqualTo(request.getTopic());
         assertThat(session.getActivity()).isEqualTo(request.getActivity());
+    }
+
+    @Test
+    @DisplayName("Should reject put when userId doesn't exist")
+    void shouldRejectPutWhenUserIdDoesNotExist() {
+        UUID sessionId = UUID.randomUUID();
+        StudySessionRequest request = validRequest();
+        User user = validUser();
+
+        StudySession session = new StudySession();
+        session.setId(sessionId);
+        session.setSubject("Portuguese");
+        session.setTopic("Verbs");
+        session.setActivity("Annotation");
+
+        when(studySessionRepository.findByIdAndUserId(sessionId, user.getId())).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> studySessionService.putStudySession(request, sessionId, user.getId()))
+                .isInstanceOf(NotFoundException.class);
+        assertThat(session.getSubject()).isNotEqualTo(request.getSubject());
+        assertThat(session.getTopic()).isNotEqualTo(request.getTopic());
+        assertThat(session.getActivity()).isNotEqualTo(request.getActivity());
+    }
+
+    @Test
+    @DisplayName("Should accept delete when request is valid")
+    void shouldAcceptDeleteWhenRequestIsValid() {
+        UUID sessionId = UUID.randomUUID();
+        User user = validUser();
+
+        when(studySessionRepository.findByIdAndUserId(sessionId, user.getId())).thenReturn(Optional.of(new StudySession()));
+
+        studySessionService.deleteStudySession(sessionId, user.getId());
+
+        verify(studySessionRepository, atLeastOnce()).deleteById(any());
+    }
+
+    @Test
+    @DisplayName("Should reject delete when sessionId or userId doesn't exist")
+    void shouldRejectDeleteWhenSessionIdOrUserIdDoesNotExist() {
+        UUID sessionId = UUID.randomUUID();
+        User user = validUser();
+
+        when(studySessionRepository.findByIdAndUserId(sessionId, user.getId())).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> studySessionService.deleteStudySession(sessionId, user.getId()))
+                .isInstanceOf(NotFoundException.class);
+
+        verify(studySessionRepository, never()).deleteById(any());
+    }
+
+    @Test
+    @DisplayName("Should return list of sessions of user when valid")
+    void shouldAcceptGetWhenUserIsValid() {
+        StudySession session = validSession();
+        User user = validUser();
+
+        when(userRepository.findById(any())).thenReturn(Optional.of(user));
+        when(studySessionRepository.findAllByUserId(user.getId())).thenReturn(List.of(session));
+
+        List<StudySessionResponse> response = studySessionService.getStudySessions(user.getId());
+
+        assertThat(response).containsExactly(new StudySessionResponse(session));
+        verify(studySessionRepository, atLeastOnce()).findAllByUserId(any());
+    }
+
+    @Test
+    @DisplayName("Should reject get when user not found")
+    void shouldRejectGetWhenUserNotFound() {
+        StudySession session = validSession();
+        User user = validUser();
+
+        when(userRepository.findById(any())).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> studySessionService.getStudySessions(user.getId()))
+                .isInstanceOf(NotFoundException.class);
+        verify(studySessionRepository, never()).findAllByUserId(any());
     }
 }
